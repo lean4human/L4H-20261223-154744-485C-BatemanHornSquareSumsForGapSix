@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "with p and p+6 prime",
+      "id": "both",
+      "lean_fragment": "p.Prime ∧ (p + 6).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k^2 = p + (p+6)",
+      "id": "sum",
+      "lean_fragment": "k ^ 2 = p + (p + 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "assuming the Bateman-Horn conjecture",
+      "id": "family",
+      "lean_fragment": "∀ (polys : Finset (Polynomial ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bateman-Horn conjecture",
+      "id": "local",
+      "lean_fragment": "∀ p : ℕ, p.Prime → ∃ n : ℕ, ∀ f ∈ polys",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bateman-Horn conjecture",
+      "id": "constant",
+      "lean_fragment": "0 < C ∧ Filter.Tendsto partialProduct",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bateman-Horn conjecture",
+      "id": "mainterm",
+      "lean_fragment": "count N / (C / (degrees : ℝ) * (N : ℝ) / (Real.log (N : ℝ)) ^ polys.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "infinitude would follow",
+      "id": "consequence",
+      "lean_fragment": "sixBatemanHorn → ∀ B : ℕ, ∃ k : ℕ, B < k ∧ sixRoot k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-af00c8c3de3d08068d5e9ab964ed9f2fa5d244ca",
+  "reading": {
+    "en": {
+      "contribution": "The target isolates a conditional consequence for a particular pair of quadratics.",
+      "credit": "Peer Stelldinger and Anna Kathrin Holtwiesche state the implication in A401045. The premise uses the Lean4Human formulation of the conjecture by Paul T. Bateman and Roger A. Horn. The proposed reduction by para1lel concerns the corresponding squares under two additional inputs.",
+      "motivation": "What does the conjecture on simultaneous prime values imply for this sequence?",
+      "statement": "Let $R$ consist of all positive integers $k$ such that $k^2=p+(p+6)$ for some prime $p$ with $p+6$ prime.\n\nAssume the Bateman–Horn conjecture in the following form. For every finite nonempty set $F$ of nonconstant irreducible polynomials over $\\mathbb Z$ with positive leading coefficients, suppose that for each prime $p$ some integer avoids the zeros of every member modulo $p$. Write $r=|F|$, $D$ for the product of the degrees, $\\omega(p)$ for the number of residues at which some member vanishes modulo $p$, and $Q(N)$ for the number of integers $1\\le n\\le N$ where all values are positive primes. The prediction for each such $F$ is\n$$C=\\lim_{M\\to\\infty}\\prod_{p<M,\\ p\\ \\mathrm{prime}} (1-1/p)^{-r}(1-\\omega(p)/p)>0,\\qquad Q(N)\\sim\\frac{C}{D}\\frac{N}{(\\log N)^r}.$$\n\nUnder this hypothesis, $R$ is infinite.",
+      "title": "A consequence of the Bateman–Horn conjecture for square sums of two primes"
+    },
+    "zh": {
+      "contribution": "该命题单独考察猜想对特定两个二次多项式的推论。",
+      "credit": "Peer Stelldinger 和 Anna Kathrin Holtwiesche 在 A401045 陈述这一推论。前提沿用 Lean4Human 对 Paul T. Bateman 和 Roger A. Horn 猜想的表述。para1lel 提出的归约在两个假设下讨论相应的平方数。",
+      "motivation": "关于多个多项式同时取素数值的猜想对这个数列有何推论？",
+      "statement": "设 $R$ 为所有能使 $k^2=p+(p+6)$ 成立的正整数 $k$ 组成的集合，其中 $p$ 和 $p+6$ 都是素数。\n\n假设以下形式的巴特曼–霍恩猜想成立。任取由非常数、首项系数为正、在 $\\mathbb Z$ 上不可约的多项式组成的非空有限集合 $F$，要求对每个素数 $p$ 都存在整数使所有多项式的值均不被 $p$ 整除。记 $r=|F|$，$D$ 为各多项式次数之积，$\\omega(p)$ 为使至少一个多项式模 $p$ 为零的剩余类数，$Q(N)$ 为使所有多项式的值均为正素数的整数 $1\\le n\\le N$ 的个数。该猜想对每个这样的 $F$ 断言\n$$C=\\lim_{M\\to\\infty}\\prod_{p<M,\\ p\\ \\mathrm{prime}} (1-1/p)^{-r}(1-\\omega(p)/p)>0,\\qquad Q(N)\\sim\\frac{C}{D}\\frac{N}{(\\log N)^r}.$$\n\n在此假设下，集合 $R$ 是无限集。",
+      "title": "从巴特曼–霍恩猜想推得相差六的素数对之和有无穷多个平方值"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-154744-485C-BatemanHornSquareSumsForGapSix",
+  "review_scope": {
+    "boundary_cases": "The local condition is tested at each prime. Natural residues cover every integer class. The prime values in the count are positive. The limit uses positive integers tending to infinity.",
+    "correspondence": {
+      "conclusion": "Unboundedness of the qualifying roots under this premise.",
+      "correspondence": "The hypothesis reproduces the site declaration for 31A2. It is a premise only. The two quadratics from the source are twice the square of the variable minus and plus three. The local condition is tested at each prime. Natural residues cover every integer class. The prime values in the count are positive. The limit uses positive integers tending to infinity.",
+      "definitions": "Use positive integer roots. The two primes may have other primes between them.",
+      "hypotheses": "The full positive Euler product and asymptotic statement for all admissible families.",
+      "reviewer": "site-review-KjSKxNCm7jAAJ5tlXJKcLSIH3gjjiZbDiGrGHXxkCFY",
+      "scope": "The local condition is tested at each prime. Natural residues cover every integer class. The prime values in the count are positive. The limit uses positive integers tending to infinity.",
+      "source_statement": "Let $R$ consist of all positive integers $k$ such that $k^2=p+(p+6)$ for some prime $p$ with $p+6$ prime.\n\nAssume the Bateman–Horn conjecture in the following form. For every finite nonempty set $F$ of nonconstant irreducible polynomials over $\\mathbb Z$ with positive leading coefficients, suppose that for each prime $p$ some integer avoids the zeros of every member modulo $p$. Write $r=|F|$, $D$ for the product of the degrees, $\\omega(p)$ for the number of residues at which some member vanishes modulo $p$, and $Q(N)$ for the number of integers $1\\le n\\le N$ where all values are positive primes. The prediction for each such $F$ is\n$$C=\\lim_{M\\to\\infty}\\prod_{p<M,\\ p\\ \\mathrm{prime}} (1-1/p)^{-r}(1-\\omega(p)/p)>0,\\qquad Q(N)\\sim\\frac{C}{D}\\frac{N}{(\\log N)^r}.$$\n\nUnder this hypothesis, $R$ is infinite."
+    },
+    "dependencies": "Natural numbers and primes. Additional definitions as stated in the file. The conditional item uses polynomial evaluation, residues, real logarithms and limits.",
+    "domains": "Use positive integer roots. The two primes may have other primes between them.",
+    "nonvacuity": "The primes five and eleven give root four. The next pair is forty seven and fifty three.",
+    "preparer": "site-publication-af00c8c3de3d08068d5e9ab964ed9f2fa5d244ca",
+    "reviewer": "site-review-KjSKxNCm7jAAJ5tlXJKcLSIH3gjjiZbDiGrGHXxkCFY",
+    "source_sha256": "7937327ccf8da221ed7b66bb2dcd8b077c9eef4ffcefe929254fc0e308c156a7",
+    "target_digest": "1a7ba77fc3d3f3a9be7c9cfd89647f80540dc6f20c12e82fcb586197f07483e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peer Stelldinger",
+      "Anna Kathrin Holtwiesche"
+    ],
+    "locator": "OEIS A401045, revision thirty eight, line ten, second sentence, consequence of the Bateman and Horn prediction for the pair from line six.",
+    "path": "README.md",
+    "prior_credit": "Peer Stelldinger and Anna Kathrin Holtwiesche state the implication in A401045. The premise uses the Lean4Human formulation of the conjecture by Paul T. Bateman and Roger A. Horn. The proposed reduction by para1lel concerns the corresponding squares under two additional inputs.",
+    "revision": "af00c8c3de3d08068d5e9ab964ed9f2fa5d244ca",
+    "sha256": "7937327ccf8da221ed7b66bb2dcd8b077c9eef4ffcefe929254fc0e308c156a7"
+  },
+  "source_digest": "7937327ccf8da221ed7b66bb2dcd8b077c9eef4ffcefe929254fc0e308c156a7",
+  "sources": {
+    "README.md": {
+      "sha256": "7937327ccf8da221ed7b66bb2dcd8b077c9eef4ffcefe929254fc0e308c156a7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Polynomial.Degree.Defs\nimport Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.Data.Nat.Prime.Basic\n\ndef sixRoot (k : ℕ) : Prop :=\n  ∃ p : ℕ, p.Prime ∧ (p + 6).Prime ∧ k ^ 2 = p + (p + 6)\n\n-- Hypothesis from Lean4Human L4H-20261212-195541-31A2-BatemanHornConjecture\ndef sixBatemanHorn : Prop :=\n  ∀ (polys : Finset (Polynomial ℤ)),\n    polys.Nonempty →\n    (∀ f ∈ polys, 1 ≤ f.degree ∧ Irreducible f ∧ 0 < f.leadingCoeff) →\n    (∀ p : ℕ, p.Prime → ∃ n : ℕ, ∀ f ∈ polys, ¬ ((p : ℤ) ∣ f.eval (n : ℤ))) →\n    let omega : ℕ → ℕ := fun p =>\n      ({r : ZMod p | ∃ f ∈ polys, (f.map (Int.castRingHom (ZMod p))).eval r = 0}).ncard\n    let partialProduct : ℕ → ℝ := fun M =>\n      ((Finset.range M).filter Nat.Prime).prod (fun p =>\n        (1 - (1 : ℝ) / (p : ℝ)) ^ (-(polys.card : ℤ)) *\n          (1 - (omega p : ℝ) / (p : ℝ)))\n    let degrees : ℕ := polys.prod (fun f => f.natDegree)\n    let count : ℕ → ℝ := fun N =>\n      (({n : ℕ | 0 < n ∧ n ≤ N ∧\n        ∀ f ∈ polys, 0 < f.eval (n : ℤ) ∧ (f.eval (n : ℤ)).natAbs.Prime}).ncard : ℝ)\n    ∃ C : ℝ, 0 < C ∧ Filter.Tendsto partialProduct Filter.atTop (nhds C) ∧\n      Filter.Tendsto\n        (fun N : ℕ => count N / (C / (degrees : ℝ) * (N : ℝ) / (Real.log (N : ℝ)) ^ polys.card))\n        Filter.atTop (nhds (1 : ℝ))\n  \n\ndef wishpool_target_prop : Prop :=\n  sixBatemanHorn → ∀ B : ℕ, ∃ k : ℕ, B < k ∧ sixRoot k\n",
+    "state": "preparing",
+    "target_digest": "1a7ba77fc3d3f3a9be7c9cfd89647f80540dc6f20c12e82fcb586197f07483e8"
+  },
+  "target_id": "proposition"
+}
