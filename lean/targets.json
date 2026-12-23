@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-154744-485C-BatemanHornSquareSumsForGapSix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "1a7ba77fc3d3f3a9be7c9cfd89647f80540dc6f20c12e82fcb586197f07483e8",
+      "source": {
+        "revision": "af00c8c3de3d08068d5e9ab964ed9f2fa5d244ca",
+        "path": "README.md",
+        "sha256": "7937327ccf8da221ed7b66bb2dcd8b077c9eef4ffcefe929254fc0e308c156a7",
+        "authors": [
+          "Peer Stelldinger",
+          "Anna Kathrin Holtwiesche"
+        ],
+        "locator": "OEIS A401045, revision thirty eight, line ten, second sentence, consequence of the Bateman and Horn prediction for the pair from line six.",
+        "prior_credit": "Peer Stelldinger and Anna Kathrin Holtwiesche state the implication in A401045. The premise uses the Lean4Human formulation of the conjecture by Paul T. Bateman and Roger A. Horn. The proposed reduction by para1lel concerns the corresponding squares under two additional inputs."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $R$ consist of all positive integers $k$ such that $k^2=p+(p+6)$ for some prime $p$ with $p+6$ prime.\n\nAssume the Bateman–Horn conjecture in the following form. For every finite nonempty set $F$ of nonconstant irreducible polynomials over $\\mathbb Z$ with positive leading coefficients, suppose that for each prime $p$ some integer avoids the zeros of every member modulo $p$. Write $r=|F|$, $D$ for the product of the degrees, $\\omega(p)$ for the number of residues at which some member vanishes modulo $p$, and $Q(N)$ for the number of integers $1\\le n\\le N$ where all values are positive primes. The prediction for each such $F$ is\n$$C=\\lim_{M\\to\\infty}\\prod_{p<M,\\ p\\ \\mathrm{prime}} (1-1/p)^{-r}(1-\\omega(p)/p)>0,\\qquad Q(N)\\sim\\frac{C}{D}\\frac{N}{(\\log N)^r}.$$\n\nUnder this hypothesis, $R$ is infinite.",
+          "title": "A consequence of the Bateman–Horn conjecture for square sums of two primes",
+          "value": "The target isolates a conditional consequence for a particular pair of quadratics."
+        },
+        "zh": {
+          "statement": "设 $R$ 为所有能使 $k^2=p+(p+6)$ 成立的正整数 $k$ 组成的集合，其中 $p$ 和 $p+6$ 都是素数。\n\n假设以下形式的巴特曼–霍恩猜想成立。任取由非常数、首项系数为正、在 $\\mathbb Z$ 上不可约的多项式组成的非空有限集合 $F$，要求对每个素数 $p$ 都存在整数使所有多项式的值均不被 $p$ 整除。记 $r=|F|$，$D$ 为各多项式次数之积，$\\omega(p)$ 为使至少一个多项式模 $p$ 为零的剩余类数，$Q(N)$ 为使所有多项式的值均为正素数的整数 $1\\le n\\le N$ 的个数。该猜想对每个这样的 $F$ 断言\n$$C=\\lim_{M\\to\\infty}\\prod_{p<M,\\ p\\ \\mathrm{prime}} (1-1/p)^{-r}(1-\\omega(p)/p)>0,\\qquad Q(N)\\sim\\frac{C}{D}\\frac{N}{(\\log N)^r}.$$\n\n在此假设下，集合 $R$ 是无限集。",
+          "title": "从巴特曼–霍恩猜想推得相差六的素数对之和有无穷多个平方值",
+          "value": "该命题单独考察猜想对特定两个二次多项式的推论。"
+        }
+      }
+    }
+  }
 }
